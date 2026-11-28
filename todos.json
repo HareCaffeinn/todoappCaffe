@@ -1,0 +1,5 @@
+[
+  { "id": "a1", "text": "予定A", "colored": false },
+  { "id": "b2", "text": "予定B", "colored": true },
+  { "id": "c3", "text": "予定C", "colored": false }
+]

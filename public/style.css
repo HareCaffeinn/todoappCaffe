@@ -1,0 +1,242 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #fff;
+  --text: #222;
+  --muted: #5f6672;
+  --border: #d0d4da;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --on-accent: #fff;
+  --danger: #c92a2f;
+  --on-danger: #fff;
+  --error-bg: #fff5f5;
+  --cell-size: 28px;
+}
+
+/* OSがダークで、手動で「ライト」を選んでいないとき */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #15171a;
+    --surface: #1f2227;
+    --text: #e8eaed;
+    --muted: #a0a6ad;
+    --border: #3a3f46;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --on-accent: #0b1220;
+    --danger: #ff7b80;
+    --on-danger: #1a0b0c;
+    --error-bg: #3a1f21;
+  }
+}
+
+/* 手動で「ダーク」を選んだとき(上と同じ値) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15171a;
+  --surface: #1f2227;
+  --text: #e8eaed;
+  --muted: #a0a6ad;
+  --border: #3a3f46;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --on-accent: #0b1220;
+  --danger: #ff7b80;
+  --on-danger: #1a0b0c;
+  --error-bg: #3a1f21;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h1 { font-size: 1.5rem; margin: 0; }
+
+.btn[aria-pressed="true"]#theme-toggle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* タブ */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border);
+}
+
+.tab {
+  padding: 8px 20px;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+.tab:hover { color: var(--text); }
+.tab.is-active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+.panel { display: none; padding-top: 16px; }
+.panel.is-active { display: block; }
+
+/* リスト */
+.todo-list { list-style: none; margin: 0; padding: 0; }
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.todo-text { flex: 1; word-break: break-word; }
+
+/* マス */
+.cell {
+  flex: none;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border: 2px solid var(--text);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.cell:hover { border-color: var(--accent); }
+.cell.is-colored { background: var(--accent); border-color: var(--accent); }
+
+/* 編集タブ */
+.add-form { display: flex; gap: 8px; margin-bottom: 16px; }
+
+.add-form input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.drag-handle { color: var(--muted); cursor: grab; user-select: none; }
+
+.btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover { background: var(--bg); }
+.btn-icon { padding: 6px 10px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-danger { color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: var(--danger); color: var(--on-danger); }
+
+/* フォーカス */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 空状態・無効ボタン */
+.empty { padding: 16px; color: var(--muted); text-align: center; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 読み上げ専用(画面には見えない) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* エラー表示 */
+.error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  color: var(--danger);
+  background: var(--error-bg);
+}
+.error[hidden] { display: none; }
+
+/* ドラッグ中 */
+.todo-item.is-dragging { opacity: 0.4; }
+.todo-item.is-drag-over { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+/* 追加・削除のアニメーション */
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes item-out {
+  to { opacity: 0; transform: translateX(24px); }
+}
+.todo-item.is-new { animation: item-in 0.25s ease-out; }
+.todo-item.is-removing { animation: item-out 0.2s ease-in forwards; pointer-events: none; }
+
+/* 「元に戻す」バー */
+.undo {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+.undo[hidden] { display: none; }
+.undo .btn { background: transparent; color: inherit; border-color: currentColor; }
+.undo .btn:hover { background: rgba(127, 127, 127, 0.3); }
+
+/* モバイル */
+@media (max-width: 480px) {
+  .todo-item { gap: 8px; padding: 8px; }
+  .btn { padding: 6px 8px; }
+}
+
+/* 動きを減らしたい設定のとき */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
